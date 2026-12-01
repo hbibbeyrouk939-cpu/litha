@@ -1,0 +1,43 @@
+{
+  "name": "litha-coffee-loading",
+  "version": "2.0.0",
+  "description": "Accessible, zero-dependency, GPU-animated espresso loading modal & Web Component crafted for Litha Espresso Chartres (Nuit de l'Info).",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/litha.d.ts",
+      "default": "./dist/litha.js"
+    }
+  },
+  "files": [
+    "dist/litha.js",
+    "dist/litha.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "loader",
+    "progress",
+    "coffee",
+    "espresso",
+    "litha",
+    "litha-espresso",
+    "dialog",
+    "modal",
+    "web-component",
+    "wcag",
+    "accessible",
+    "zero-dependency",
+    "nuit-de-l-info"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "pack:check": "npm pack --dry-run",
+    "pack": "npm pack"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
