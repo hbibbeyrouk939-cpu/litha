@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Litha Coffee Loading · Comptoir Interactif &amp; Hub /defis</title>
+  <title>Litha Coffee Loading v2.1 · Comptoir Interactif &amp; Hub /defis</title>
   <style>
     :root {
       --bg: #FAF8F2;
@@ -49,8 +49,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
-      backdrop-filter: blur(8px);
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
     }
 
@@ -195,7 +194,7 @@
 
     h2 {
       margin: 0 0 14px;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       letter-spacing: -0.01em;
     }
 
@@ -277,6 +276,13 @@
       cursor: pointer;
     }
 
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
     /* Jury Proof Hub (/defis) */
     .jury-banner {
       background: var(--bg-alt);
@@ -325,6 +331,16 @@
 
     tr:last-child td { border-bottom: 0; }
 
+    .note-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
     .code-box {
       position: relative;
       background: #101C16;
@@ -342,6 +358,7 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .copy-btn {
@@ -368,7 +385,7 @@
     <div class="nav-inner">
       <a class="brand" href="#/">
         <span class="brand-badge" aria-hidden="true">L</span>
-        <span>Litha Coffee Loading · v2.0</span>
+        <span>Litha Coffee Loading · v2.1</span>
       </a>
       <nav class="nav-tabs" aria-label="Navigation principale">
         <a class="tab-link" id="tab-counter" href="#/" aria-current="page">Comptoir interactif</a>
@@ -385,9 +402,9 @@
         <div>
           <h1>Faites couler le café, pas les performances.</h1>
           <p class="lead">
-            Composant npm zéro dépendance conçu pour <strong>Litha Espresso Chartres</strong> :
+            Composant npm zéro dépendance (<strong>v2.1.0</strong>) conçu pour <strong>Litha Espresso Chartres</strong> :
             machine professionnelle bicolore en SVG natif, verre conique double paroi,
-            extraction GPU 60 FPS sans saut de mise en page (CLS = 0) et vapeur subtile.
+            API <code>AbortSignal</code>, Web Component <code>&lt;litha-coffee-loader&gt;</code>, sobriété GPU et accessibilité WCAG 2.2 AA.
           </p>
           <div class="hero-actions">
             <button id="btn-quick-demo" class="btn-primary" type="button">Lancer un espresso (3,5 s)</button>
@@ -405,20 +422,22 @@
       </div>
 
       <div class="section counter-grid">
-        <!-- ReadableStream 4 Scenarios -->
+        <!-- ReadableStream Scenarios + AbortSignal -->
         <div class="panel-box">
-          <h2>4 scénarios <code>ReadableStream</code> réels</h2>
+          <h2>Scénarios <code>ReadableStream</code> &amp; <code>AbortSignal</code></h2>
           <p style="margin-top:0;color:var(--ink-muted);font-size:14px;">
-            Chaque essai lit un flux JSON local octet par octet afin de mesurer la progression réelle dans votre navigateur.
+            Chaque essai lit un flux local octet par octet pour mesurer une progression authentique dans votre navigateur.
           </p>
           <div class="scenario-list">
             <button id="sc-known" class="btn-primary" type="button">Taille connue (octets)</button>
             <button id="sc-unknown" type="button">Durée inconnue (gouttes)</button>
             <button id="sc-instant" type="button">Lecture mémoire (&lt;120ms)</button>
             <button id="sc-error" type="button">Interruption réseau</button>
+            <button id="sc-abort" type="button">Tester AbortSignal (timeout 1,5 s)</button>
+            <button id="sc-cancel-active" type="button">Annuler le flux actif</button>
           </div>
           <div class="receipt" id="stream-receipt" role="status" aria-live="polite">
-            Prêt au comptoir : lancez un scénario pour inspecter les octets lus et le temps réel.
+            Prêt au comptoir : lancez un scénario pour inspecter les octets lus, la durée et les signaux d'annulation.
           </div>
         </div>
 
@@ -431,7 +450,7 @@
               <strong id="slider-readout" style="font-variant-numeric:tabular-nums;color:var(--accent);">78 %</strong>
             </div>
             <input id="manual-slider" type="range" min="0" max="100" value="78" />
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div class="inline-actions" style="margin-bottom:0;">
               <button id="btn-open-manual" type="button">Ouvrir modale à ce niveau</button>
               <button id="btn-mark-ready" type="button">Tester état 100 % (prêt)</button>
             </div>
@@ -464,45 +483,66 @@
           </div>
         </div>
       </div>
+
+      <!-- Live Web Component Bench -->
+      <div class="section">
+        <div class="panel-box">
+          <h2>Banc d'essai Web Component <code>&lt;litha-coffee-loader&gt;</code></h2>
+          <p style="margin-top:0;color:var(--ink-muted);font-size:14px;">
+            Démontre la mise à jour déclarative <code>10 % → 40 % → 75 % → 100 %</code> sur la balise native sans fermer ni rouvrir <code>&lt;dialog&gt;</code> (<code>litha-open = 1</code>).
+          </p>
+          <div class="inline-actions">
+            <button id="btn-wc-demo" class="btn-primary" type="button">Tester &lt;litha-coffee-loader&gt; en direct</button>
+          </div>
+          <div class="receipt" id="wc-receipt" role="status" aria-live="polite">
+            En attente : cliquez pour piloter la balise &lt;litha-coffee-loader&gt; et compter ses événements DOM.
+          </div>
+          <litha-coffee-loader id="live-wc" auto-close="true" close-delay="1200" show-delay="0"></litha-coffee-loader>
+        </div>
+      </div>
     </section>
 
     <!-- VIEW 2: /defis JURY PROOF HUB -->
     <section id="view-defis" class="view" hidden>
       <div class="jury-banner">
         <div>
-          <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:var(--accent);">LA NUIT DE L'INFO · 20e ÉDITION</p>
+          <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:var(--accent);">LA NUIT DE L'INFO 2026 · 20ᵉ ÉDITION</p>
           <h1 style="margin:0;font-size:1.65rem;">Litha Coffee Loading – Faites couler le café, pas les performances !</h1>
-          <p style="margin:6px 0 0;color:var(--ink-muted);">Partenaire : <strong>Litha Espresso Chartres</strong> · Hub : Lycée Fulbert · Paquet npm : <code>litha-coffee-loading@2.0.0</code></p>
+          <p style="margin:6px 0 0;color:var(--ink-muted);">Partenaire : <strong>Litha Espresso Chartres</strong> · Hub : Lycée Fulbert · Paquet npm : <code>litha-coffee-loading@2.1.0</code></p>
         </div>
         <button id="btn-jury-15s" class="btn-primary" type="button">Lancer le test jury (15 s)</button>
       </div>
 
       <div class="section counter-grid">
         <div class="panel-box">
-          <h2>Scénario de vérification en 15 secondes</h2>
+          <h2>Scénario de vérification jury en 15 secondes</h2>
           <ol class="steps">
-            <li>Cliquez sur <strong>« Lancer le test jury (15 s) »</strong> : la modale s'ouvre avec le mode adaptatif actif et un flux <code>ReadableStream</code> mesuré.</li>
-            <li>Observez la double buse sans espace d'air, la crema progressive dans le verre double paroi et la vapeur pâle apparaissant après 45 %.</li>
-            <li>Appuyez sur <strong>Échap</strong> ou « En arrière-plan » pour tester le dock discret, puis sur <strong>Afficher</strong> pour revenir à la modale.</li>
-            <li>À 100 %, vérifiez l'arrêt propre du flux, la stabilité verticale (<strong>CLS = 0</strong>) et le retour automatique du focus clavier.</li>
+            <li>Cliquez sur <strong>« Lancer le test jury (15 s) »</strong> : la modale s'ouvre en mode adaptatif avec un flux <code>ReadableStream</code> mesuré, le focus initial sur « En arrière-plan » (<code>autofocus</code>).</li>
+            <li>Observez l'apparition immédiate du café dès <code>1–2 %</code>, le double jet sans espace d'air, la vapeur confinée sous les buses et les messages RSE sourcés <strong>ADEME / Think+</strong>.</li>
+            <li>Appuyez sur <strong>Échap</strong> pour voir glisser le <code>.dock</code> discret (<code>role="region"</code>), puis cliquez sur <strong>Afficher</strong> pour revenir à la modale.</li>
+            <li>À <code>100 %</code>, vérifiez l'indicateur émeraude sur l'écran de la machine, la coupure propre du jet et la stabilité verticale (zéro rebond de hauteur).</li>
           </ol>
         </div>
 
         <div class="panel-box">
-          <h2>Preuves mesurables (Performance &amp; WCAG 2.2)</h2>
+          <h2>Preuves statiques &amp; mathématiques vérifiées (v2.1.0)</h2>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Critère</th><th>Résultat v2.0.0</th></tr>
+                <tr><th>Critère vérifié</th><th>Valeur dans le dépôt v2.1.0</th></tr>
               </thead>
               <tbody>
-                <tr><td>Dépendances npm</td><td><strong>0 dépendance</strong> (ESM + `.d.ts` + Web Component)</td></tr>
-                <tr><td>Propriétés animées</td><td><strong>100 % GPU</strong> (`transform` &amp; `opacity`, 0 repaint `background-position`)</td></tr>
-                <tr><td>Stabilité de mise en page</td><td><strong>CLS = 0</strong> (pied de modale réservé, fin du saut `+47,2 px`)</td></tr>
-                <tr><td>Contraste WCAG 2.2</td><td>Texte <strong>15.56:1</strong> (clair) / <strong>15.70:1</strong> (sombre), pistes <strong>≥ 3.43:1</strong></td></tr>
-                <tr><td>Cibles tactiles</td><td><strong>44 × 44 px</strong> sur tous les boutons modale &amp; dock</td></tr>
+                <tr><td>Dépendances runtime</td><td><strong>0 dépendance</strong> (ESM + <code>.d.ts</code> + <code>./element</code>)</td></tr>
+                <tr><td>Poids <code>dist/litha.js</code> minifié</td><td><strong id="bundle-size-cell" data-bundle-size>13.79 Ko gzip · 12.40 Ko brotli (41.5 Ko brut — SVG + CSS + Web Audio inclus)</strong></td></tr>
+                <tr><td>Tree Shaking</td><td><code>"sideEffects": ["./dist/element.js"]</code> vérifié</td></tr>
+                <tr><td>Hygiène GPU / CSS</td><td><strong>0</strong> <code>will-change</code>, <strong>0</strong> <code>background-position</code>, <strong>0</strong> <code>backdrop-filter</code>, LEDs en <code>&lt;radialGradient&gt;</code></td></tr>
+                <tr><td>Contraste WCAG 2.2</td><td>Texte <strong>15.56:1</strong> / <strong>15.70:1</strong> · Pistes <strong>≥ 3.43:1</strong> · Cappuccino <strong>8.83:1</strong> · Cibles <strong>44×44 px</strong></td></tr>
+                <tr><td>Sources RSE intégrées</td><td>Torréfaction granulés de bois Rodez (−75 % CO₂, <strong>ADEME</strong>), ACV <strong>Think+</strong>, voilier-cargo, commerce équitable</td></tr>
               </tbody>
             </table>
+          </div>
+          <div class="note-box">
+            <strong>Transparence métriques navigateur :</strong> les FPS réels, la mémoire GPU et les Core Web Vitals (LCP/INP/CLS) se mesurent dans votre navigateur via <em>Chrome DevTools (Performance + Paint flashing)</em>, <em>Lighthouse Timespan</em>, l'API <code>LoAF</code> et <code>npm run test:e2e</code> (Playwright + <code>@axe-core/playwright</code>).
           </div>
         </div>
       </div>
@@ -515,9 +555,9 @@
               <tr><th>Actif</th><th>Technique</th><th>Licence</th></tr>
             </thead>
             <tbody>
-              <tr><td>Machine Litha &amp; verre double paroi</td><td>Inline SVG original (`viewBox="0 0 320 264"`)</td><td>MIT (100 % code)</td></tr>
-              <tr><td>Icônes RSE (granulés, voilier, feuille, équitable)</td><td>Inline SVG monoline arrondi (`#0B663A`)</td><td>MIT (100 % code)</td></tr>
-              <tr><td>Son d'extraction espresso (optionnel)</td><td>Synthèse Web Audio API (0 fichier audio externe)</td><td>MIT (100 % code)</td></tr>
+              <tr><td>Machine Litha &amp; verre double paroi</td><td>Inline SVG original (<code>viewBox="0 0 320 264"</code>, axe <code>cx = 160</code>)</td><td>MIT (100 % code)</td></tr>
+              <tr><td>Icônes RSE (tasse, granulés, voilier, feuille, équitable)</td><td>Inline SVG monoline arrondi (<code>#0B663A</code>)</td><td>MIT (100 % code)</td></tr>
+              <tr><td>Son d'extraction espresso (optionnel)</td><td>Synthèse <code>Web Audio API</code> avec cache <code>AudioBuffer</code> (0 fichier audio)</td><td>MIT (100 % code)</td></tr>
               <tr><td>Typographie</td><td>Pile système native (0 requête réseau externe)</td><td>Natif OS/Navigateur</td></tr>
             </tbody>
           </table>
@@ -528,31 +568,41 @@
         <h2>Intégration rapide (copier-coller)</h2>
         <div class="code-box">
           <div class="code-header">
-            <span>Installation &amp; Web Component / JS API</span>
+            <span>Installation · JS API (<code>AbortSignal</code>) · Web Component (<code>/element</code>)</span>
             <button id="copy-snippet-btn" class="copy-btn" type="button">Copier l'extrait</button>
           </div>
           <pre id="snippet-code">npm install litha-coffee-loading
 
+// 1) API JS pure (tree-shakeable &amp; SSR-safe) avec AbortSignal
 import { createLithaLoader } from 'litha-coffee-loading';
 
 const coffee = createLithaLoader({
   theme: 'light',
   beverage: 'espresso',
   presentation: 'adaptive',
-  showEcoTips: true,
 });
 
-await coffee.track(async (update) =&gt; {
-  update(50);
-  return await fetch('/api/data').then((r) =&gt; r.json());
-}, 0);</pre>
+await coffee.track(
+  async (update, signal) =&gt; {
+    const res = await fetch('/api/data', { signal });
+    update(100);
+    return res.json();
+  },
+  { initialPercent: 0, signal: AbortSignal.timeout(15000) }
+);
+
+// 2) Web Component auto-enregistré (préservé par sideEffects)
+import 'litha-coffee-loading/element';
+// &lt;litha-coffee-loader open progress="45" theme="light"&gt;&lt;/litha-coffee-loader&gt;</pre>
         </div>
       </div>
     </section>
   </main>
 
   <script type="module">
-    import { createLithaLoader, createCoffeePreview } from '../dist/litha.js';
+    import { createLithaLoader, createCoffeePreview, defineLithaLoader } from './dist/litha.js';
+
+    defineLithaLoader();
 
     const state = {
       theme: 'light',
@@ -576,6 +626,8 @@ await coffee.track(async (update) =&gt; {
     previewMount.append(previewEl);
 
     let activeLoader = null;
+    let activeAbortController = null;
+
     function getLoader(overrides = {}) {
       activeLoader?.destroy();
       activeLoader = createLithaLoader({
@@ -602,12 +654,22 @@ await coffee.track(async (update) =&gt; {
       previewPctLabel.textContent = `${state.manualLevel} %`;
     }
 
-    // ReadableStream local mock generator
-    function createMockCoffeeStream({ totalBytes = 64000, chunkSize = 4000, intervalMs = 190, failAt = null }) {
+    // ReadableStream local mock generator with AbortSignal support
+    function createMockCoffeeStream({ totalBytes = 64000, chunkSize = 4000, intervalMs = 190, failAt = null, signal = null }) {
       let sent = 0;
       return new ReadableStream({
         async pull(controller) {
-          await new Promise(r => setTimeout(r, intervalMs));
+          if (signal?.aborted) {
+            controller.error(signal.reason ?? new Error('Flux annulé via AbortSignal'));
+            return;
+          }
+          await new Promise((resolve, reject) => {
+            const timer = setTimeout(resolve, intervalMs);
+            signal?.addEventListener('abort', () => {
+              clearTimeout(timer);
+              reject(signal.reason ?? new Error('Flux annulé via AbortSignal'));
+            }, { once: true });
+          });
           if (failAt !== null && sent >= failAt) {
             controller.error(new Error('Flux interrompu à mi-extraction (erreur simulée)'));
             return;
@@ -628,18 +690,21 @@ await coffee.track(async (update) =&gt; {
 
     async function runStreamScenario(kind) {
       const t0 = performance.now();
+      activeAbortController?.abort(new Error('Remplacé par un nouveau scénario'));
+      activeAbortController = new AbortController();
       const loader = getLoader({ autoClose: kind !== 'jury', closeDelay: 1600 });
 
       try {
         if (kind === 'known' || kind === 'jury') {
           const totalBytes = kind === 'jury' ? 72000 : 64000;
-          const stream = createMockCoffeeStream({
-            totalBytes,
-            chunkSize: 4000,
-            intervalMs: kind === 'jury' ? 240 : 185,
-          });
           let received = 0;
-          await loader.track(async (update) => {
+          await loader.track(async (update, signal) => {
+            const stream = createMockCoffeeStream({
+              totalBytes,
+              chunkSize: 4000,
+              intervalMs: kind === 'jury' ? 240 : 185,
+              signal,
+            });
             const reader = stream.getReader();
             for (;;) {
               const { done, value } = await reader.read();
@@ -647,32 +712,32 @@ await coffee.track(async (update) =&gt; {
               received += value.byteLength;
               update((100 * received) / totalBytes);
             }
-          }, 0);
+          }, { initialPercent: 0, signal: activeAbortController.signal });
           const ms = Math.round(performance.now() - t0);
           receipt.textContent = `Reçu : ${(received / 1000).toFixed(1)} Ko lus via ReadableStream en ${ms} ms (progression mesurée).`;
         } else if (kind === 'unknown') {
-          const stream = createMockCoffeeStream({ totalBytes: 36000, chunkSize: 6000, intervalMs: 380 });
           let received = 0;
-          await loader.track(async () => {
+          await loader.track(async (_update, signal) => {
+            const stream = createMockCoffeeStream({ totalBytes: 36000, chunkSize: 6000, intervalMs: 380, signal });
             const reader = stream.getReader();
             for (;;) {
               const { done, value } = await reader.read();
               if (done) break;
               received += value.byteLength;
             }
-          }, null);
+          }, { initialPercent: null, signal: activeAbortController.signal });
           const ms = Math.round(performance.now() - t0);
           receipt.textContent = `Reçu : ${(received / 1000).toFixed(1)} Ko lus en ${ms} ms (durée inconnue — mode gouttes sans pourcentage inventé).`;
         } else if (kind === 'instant') {
           await loader.track(async () => {
-            await new Promise(r => setTimeout(r, 35));
+            await new Promise((r) => setTimeout(r, 35));
             return { cached: true };
           }, 0);
           const ms = Math.round(performance.now() - t0);
           receipt.textContent = `Reçu : lecture mémoire terminée en ${ms} ms (< showDelay 120 ms) — aucun flash de modale.`;
         } else if (kind === 'error') {
-          const stream = createMockCoffeeStream({ totalBytes: 64000, chunkSize: 8000, intervalMs: 260, failAt: 24000 });
-          await loader.track(async (update) => {
+          await loader.track(async (update, signal) => {
+            const stream = createMockCoffeeStream({ totalBytes: 64000, chunkSize: 8000, intervalMs: 260, failAt: 24000, signal });
             const reader = stream.getReader();
             let received = 0;
             for (;;) {
@@ -682,26 +747,101 @@ await coffee.track(async (update) =&gt; {
               update((100 * received) / 64000);
             }
           }, 0);
+        } else if (kind === 'abort') {
+          const timeoutController = new AbortController();
+          activeAbortController = timeoutController;
+          const timer = setTimeout(() => timeoutController.abort(new Error('Délai AbortSignal expiré (1,5 s)')), 1500);
+          try {
+            await loader.track(async (update, signal) => {
+              const stream = createMockCoffeeStream({ totalBytes: 96000, chunkSize: 4000, intervalMs: 220, signal });
+              const reader = stream.getReader();
+              let received = 0;
+              for (;;) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                received += value.byteLength;
+                update((100 * received) / 96000);
+              }
+            }, { initialPercent: 0, signal: timeoutController.signal });
+          } finally {
+            clearTimeout(timer);
+          }
         }
       } catch (err) {
         const ms = Math.round(performance.now() - t0);
-        receipt.textContent = `Erreur interceptée après ${ms} ms : ${err.message} (modale fermée proprement).`;
+        receipt.textContent = `Signal / Erreur intercepté après ${ms} ms : ${err?.message || String(err)} (modale fermée proprement).`;
+      } finally {
+        activeAbortController = null;
       }
     }
 
-    // Bind controls
+    // Bind stream controls
     document.getElementById('btn-quick-demo').addEventListener('click', () => runStreamScenario('known'));
     document.getElementById('sc-known').addEventListener('click', () => runStreamScenario('known'));
     document.getElementById('sc-unknown').addEventListener('click', () => runStreamScenario('unknown'));
     document.getElementById('sc-instant').addEventListener('click', () => runStreamScenario('instant'));
     document.getElementById('sc-error').addEventListener('click', () => runStreamScenario('error'));
+    document.getElementById('sc-abort').addEventListener('click', () => runStreamScenario('abort'));
+    document.getElementById('sc-cancel-active').addEventListener('click', () => {
+      if (activeAbortController) {
+        activeAbortController.abort(new Error('Annulation manuelle via AbortController'));
+      } else {
+        receipt.textContent = 'Aucun flux actif à annuler — lancez un scénario puis cliquez ici.';
+      }
+    });
 
     document.getElementById('btn-jury-15s').addEventListener('click', () => {
       state.presentation = 'adaptive';
-      document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === 'adaptive')));
+      document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === 'adaptive')));
       runStreamScenario('jury');
     });
 
+    // Live Web Component bench
+    const liveWc = document.getElementById('live-wc');
+    const wcReceipt = document.getElementById('wc-receipt');
+    let wcTimer = null;
+
+    document.getElementById('btn-wc-demo').addEventListener('click', () => {
+      clearInterval(wcTimer);
+      const counts = { open: 0, progress: 0, ready: 0, close: 0 };
+      const log = () => {
+        wcReceipt.textContent = `Événements <litha-coffee-loader> : litha-open = ${counts.open} · litha-progress = ${counts.progress} · litha-ready = ${counts.ready} · litha-close = ${counts.close}`;
+      };
+
+      const onOpen = () => { counts.open++; log(); };
+      const onProgress = () => { counts.progress++; log(); };
+      const onReady = () => { counts.ready++; log(); };
+      const onClose = () => {
+        counts.close++;
+        log();
+        liveWc.removeEventListener('litha-open', onOpen);
+        liveWc.removeEventListener('litha-progress', onProgress);
+        liveWc.removeEventListener('litha-ready', onReady);
+        liveWc.removeEventListener('litha-close', onClose);
+      };
+
+      liveWc.addEventListener('litha-open', onOpen);
+      liveWc.addEventListener('litha-progress', onProgress);
+      liveWc.addEventListener('litha-ready', onReady);
+      liveWc.addEventListener('litha-close', onClose);
+
+      liveWc.theme = state.theme;
+      liveWc.beverage = state.beverage;
+      liveWc.progress = 10;
+      liveWc.open = true;
+
+      const steps = [40, 75, 100];
+      let i = 0;
+      wcTimer = setInterval(() => {
+        if (i >= steps.length) {
+          clearInterval(wcTimer);
+          return;
+        }
+        liveWc.progress = steps[i++];
+      }, 420);
+    });
+
+    // Manual slider & toggles
     const slider = document.getElementById('manual-slider');
     const sliderReadout = document.getElementById('slider-readout');
     slider.addEventListener('input', () => {
@@ -726,18 +866,18 @@ await coffee.track(async (update) =&gt; {
       setTimeout(() => loader.complete(), 380);
     });
 
-    document.querySelectorAll('[data-drink]').forEach(btn => {
+    document.querySelectorAll('[data-drink]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.beverage = btn.dataset.drink;
-        document.querySelectorAll('[data-drink]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        document.querySelectorAll('[data-drink]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         syncPreview();
       });
     });
 
-    document.querySelectorAll('[data-mode]').forEach(btn => {
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.presentation = btn.dataset.mode;
-        document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       });
     });
 
@@ -770,7 +910,7 @@ await coffee.track(async (update) =&gt; {
     const tabDefis = document.getElementById('tab-defis');
 
     function syncRoute() {
-      const isDefis = location.hash.includes('/defis') || location.pathname.endsWith('/defis');
+      const isDefis = location.hash !== '#/' && (location.hash.includes('/defis') || location.pathname.includes('/defis'));
       viewCounter.hidden = isDefis;
       viewDefis.hidden = !isDefis;
       if (isDefis) {

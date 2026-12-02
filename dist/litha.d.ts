@@ -1,7 +1,8 @@
 export type LithaTheme = 'light' | 'dark' | 'auto';
 export type LithaBeverage = 'espresso' | 'lungo' | 'cappuccino';
 export type LithaPresentation = 'modal' | 'adaptive';
-export type LithaEcoIcon = 'wood' | 'sail' | 'leaf' | 'handshake';
+export type LithaEcoIcon = 'cup' | 'wood' | 'sail' | 'leaf' | 'handshake';
+export type LithaDismissReason = 'dismiss' | 'action';
 
 export interface LithaEcoTip {
   icon?: LithaEcoIcon;
@@ -10,6 +11,8 @@ export interface LithaEcoTip {
 
 export interface LithaLabels {
   brand?: string;
+  tagline?: string;
+  motto?: string;
   title?: string;
   ready?: string;
   waiting?: string;
@@ -20,11 +23,24 @@ export interface LithaLabels {
   dismiss?: string;
   continue?: string;
   progress?: string;
+  dockRegion?: string;
   minimize?: string;
   restore?: string;
   dismissReceipt?: string;
   soundOn?: string;
   soundOff?: string;
+}
+
+export interface LithaTrackOptions {
+  initialPercent?: number | null;
+  signal?: AbortSignal;
+}
+
+export interface LithaEventMap {
+  'litha-open': CustomEvent<void>;
+  'litha-progress': CustomEvent<{ progress: number | null }>;
+  'litha-ready': CustomEvent<void>;
+  'litha-close': CustomEvent<void>;
 }
 
 export interface LithaLoaderOptions {
@@ -43,6 +59,8 @@ export interface LithaLoaderOptions {
   nonce?: string;
   presentation?: LithaPresentation;
   reducedMotion?: boolean;
+  onComplete?: () => void;
+  onDismiss?: (detail: { reason: LithaDismissReason }) => void;
 }
 
 export interface LithaLoaderInstance {
@@ -51,8 +69,10 @@ export interface LithaLoaderInstance {
   complete(): void;
   hide(): void;
   track<T>(
-    operation: Promise<T> | ((update: (percent: number | null) => void) => Promise<T>),
-    initialPercent?: number | null
+    operation:
+      | Promise<T>
+      | ((update: (percent: number | null) => void, signal: AbortSignal) => Promise<T>),
+    config?: number | null | LithaTrackOptions
   ): Promise<T>;
   destroy(): void;
   setTheme(nextTheme: LithaTheme): void;
@@ -67,6 +87,7 @@ export interface LithaPreviewOptions {
   unknown?: boolean;
   theme?: LithaTheme;
   reducedMotion?: boolean;
+  nonce?: string;
 }
 
 export interface LithaPreviewElement extends HTMLDivElement {
@@ -78,10 +99,39 @@ export declare function createCoffeePreview(options?: LithaPreviewOptions): Lith
 
 export declare class LithaCoffeeLoaderElement extends HTMLElement {
   static readonly observedAttributes: string[];
+  open: boolean;
+  progress: number | null;
+  theme: LithaTheme;
+  beverage: LithaBeverage;
+
   track<T>(
-    operation: Promise<T> | ((update: (percent: number | null) => void) => Promise<T>),
-    initialPercent?: number | null
+    operation:
+      | Promise<T>
+      | ((update: (percent: number | null) => void, signal: AbortSignal) => Promise<T>),
+    config?: number | null | LithaTrackOptions
   ): Promise<T>;
+
+  addEventListener<K extends keyof LithaEventMap>(
+    type: K,
+    listener: (this: LithaCoffeeLoaderElement, ev: LithaEventMap[K]) => unknown,
+    options?: boolean | AddEventListenerOptions
+  ): void;
+  addEventListener(
+    type: string,
+    listener: EventListenerOrEventListenerObject,
+    options?: boolean | AddEventListenerOptions
+  ): void;
+
+  removeEventListener<K extends keyof LithaEventMap>(
+    type: K,
+    listener: (this: LithaCoffeeLoaderElement, ev: LithaEventMap[K]) => unknown,
+    options?: boolean | EventListenerOptions
+  ): void;
+  removeEventListener(
+    type: string,
+    listener: EventListenerOrEventListenerObject,
+    options?: boolean | EventListenerOptions
+  ): void;
 }
 
 export declare function defineLithaLoader(tagName?: string): void;

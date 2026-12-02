@@ -3,15 +3,15 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/demo/index.html"
+      "destination": "/index.html"
     },
     {
       "source": "/defis",
-      "destination": "/demo/index.html"
+      "destination": "/defis/index.html"
     },
     {
       "source": "/defis/",
-      "destination": "/demo/index.html"
+      "destination": "/defis/index.html"
     }
   ],
   "headers": [
